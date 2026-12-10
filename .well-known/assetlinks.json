@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ryttdev.twa",
+        "sha256_cert_fingerprints": ["AE:28:6F:0C:BB:88:67:72:1B:4E:8C:FA:EC:93:20:C8:83:31:B5:33:E3:E2:44:24:92:B3:5B:49:A2:73:4F:6D"]
+      }
+    }]
