@@ -13,6 +13,7 @@ Aplikasi web statik ringkas untuk memaparkan menu harian **Kantin KVKS** bersert
 ```text
 kantin/
 ├── index.html      # Halaman utama HTML
+├── privasi.html    # Dasar privasi aplikasi
 ├── manifest.json   # Maklumat pemasangan aplikasi web
 ├── sw.js           # Cache app shell untuk akses luar talian
 ├── css/

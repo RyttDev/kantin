@@ -1,7 +1,9 @@
 const CACHE_NAME = "kantin-kvks-v1";
+const OFFLINE_FALLBACK_PAGE = "./index.html";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./privasi.html",
   "./manifest.json",
   "./css/style.css",
   "./js/app.js",
@@ -34,6 +36,11 @@ self.addEventListener("activate", (event) => {
             .map((cacheName) => caches.delete(cacheName)),
         ),
       )
+      .then(() => {
+        if (self.registration.navigationPreload) {
+          return self.registration.navigationPreload.enable();
+        }
+      })
       .then(() => self.clients.claim()),
   );
 });
@@ -45,13 +52,26 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(() =>
-        caches.match(request).then((cachedResponse) =>
-          cachedResponse || caches.match("./index.html"),
-        ),
-      ),
-    );
+    event.respondWith((async () => {
+      try {
+        const preloadResponse = await event.preloadResponse;
+        if (preloadResponse) {
+          return preloadResponse;
+        }
+
+        return await fetch(request);
+      } catch (error) {
+        const cachedResponse = await caches.match(request);
+        const fallbackResponse =
+          cachedResponse || await caches.match(OFFLINE_FALLBACK_PAGE);
+
+        if (fallbackResponse) {
+          return fallbackResponse;
+        }
+
+        throw error;
+      }
+    })());
     return;
   }
 
