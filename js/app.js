@@ -36,3 +36,9 @@ for (const item of senaraiMenu) {
 }
 
 console.log("App Kantin KVKS sedia. Bilangan menu:", senaraiMenu.length);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch((error) => {
+    console.error("Service worker gagal didaftarkan:", error);
+  });
+}

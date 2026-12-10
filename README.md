@@ -14,6 +14,7 @@ Aplikasi web statik ringkas untuk memaparkan menu harian **Kantin KVKS** bersert
 kantin/
 ├── index.html      # Halaman utama HTML
 ├── manifest.json   # Maklumat pemasangan aplikasi web
+├── sw.js           # Cache app shell untuk akses luar talian
 ├── css/
 │   └── style.css   # Gaya paparan dan kad menu
 ├── js/
@@ -26,7 +27,9 @@ kantin/
 
 ## Cara Menjalankan
 
-Buka fail `index.html` terus menggunakan pelayar web anda (atau jalankan melalui pelayan tempatan seperti sambungan Live Server).
+Jalankan projek melalui pelayan tempatan seperti sambungan Live Server. Service worker hanya berfungsi pada `localhost` atau laman HTTPS; membuka `index.html` terus melalui `file://` tidak akan mengaktifkannya.
+
+Selepas halaman dibuka, service worker menyimpan app shell untuk kegunaan luar talian. Jika kandungan fail cache berubah, naikkan versi `CACHE_NAME` dalam `sw.js`.
 
 ## Mengemas Kini Menu
 
