@@ -13,12 +13,15 @@ Aplikasi web statik ringkas untuk memaparkan menu harian **Kantin KVKS** bersert
 ```text
 kantin/
 ├── index.html      # Halaman utama HTML
+├── manifest.json   # Maklumat pemasangan aplikasi web
 ├── css/
 │   └── style.css   # Gaya paparan dan kad menu
 ├── js/
 │   └── app.js      # Senarai data menu, tarikh, dan logik paparan
 └── img/
-    └── logo.png    # Logo Kantin KVKS
+    ├── logo.png    # Logo Kantin KVKS
+    ├── icon-192.png
+    └── icon-512.png
 ```
 
 ## Cara Menjalankan
@@ -27,10 +30,10 @@ Buka fail `index.html` terus menggunakan pelayar web anda (atau jalankan melalui
 
 ## Mengemas Kini Menu
 
-Untuk menambah, membuang, atau menukar harga makanan/minuman, ubah tatasusunan `menu` di dalam fail `js/app.js`:
+Untuk menambah, membuang, atau menukar harga makanan/minuman, ubah tatasusunan `senaraiMenu` di dalam fail `js/app.js`:
 
 ```js
-const menu = [
+const senaraiMenu = [
   { nama: "Nasi Lemak Biasa", harga: 3.0 },
   { nama: "Mi Goreng", harga: 4.0 },
   { nama: "Roti Canai", harga: 1.5 },
